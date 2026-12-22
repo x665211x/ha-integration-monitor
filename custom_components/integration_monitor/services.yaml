@@ -1,0 +1,25 @@
+check_now:
+  name: 立即检查
+  description: 立刻扫描一次所有集成和应用，并执行到期的重试/重启。
+  fields: {}
+
+reload_failed:
+  name: 重载所有失败对象
+  description: 无视重试上限，立刻重新加载/重启当前所有异常的集成和应用，并重置重试计数。
+  fields: {}
+
+test_notification:
+  name: 测试企业微信推送
+  description: 向已配置的企业微信机器人发送一条测试消息，用于验证 Webhook 是否可用。
+  fields: {}
+
+reset:
+  name: 重置重试计数
+  description: 清除失败记录与重试计数，便于重新开始统计（不影响集成本身）。
+  fields:
+    entry_id:
+      name: 配置条目 ID
+      description: 只重置指定集成的记录；留空则重置全部。
+      example: "01JGRWD75DGC9JK41DQP1ZERZY"
+      selector:
+        text:

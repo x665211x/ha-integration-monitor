@@ -1,0 +1,111 @@
+{
+  "title": "集成状态监测",
+  "config": {
+    "step": {
+      "user": {
+        "title": "集成状态监测",
+        "description": "自动监测集成与应用（附加组件）的运行状态：异常时按设定次数与间隔重新加载/重启，超出次数后通过企业微信机器人推送通知。",
+        "data": {
+          "webhook": "企业微信机器人地址或 Key",
+          "msgtype": "消息类型",
+          "max_retries": "最大重试次数",
+          "retry_interval": "重试间隔（秒）",
+          "scan_interval": "检查间隔（秒）",
+          "startup_delay": "开机延迟（秒）",
+          "notify_recovery": "恢复后推送通知",
+          "monitor_never_loaded": "同时监测从未加载的集成",
+          "monitor_entries": "监测集成",
+          "monitor_addons": "监测应用（附加组件）",
+          "exclude_domains": "不监测的集成域名（逗号分隔）"
+        },
+        "data_description": {
+          "webhook": "可填完整地址 https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx，也可只填 key。",
+          "msgtype": "text = 纯文本，微信端和企业微信端都能正常显示（推荐）；markdown = 仅企业微信客户端可显示，微信端会提示“暂不支持此消息类型”。",
+          "max_retries": "连续重试多少次仍失败就推送通知，0 表示首次失败立即通知。",
+          "retry_interval": "两次重试之间的最小间隔，建议 60 秒。",
+          "scan_interval": "多久检查一次所有对象状态，建议 60 秒。",
+          "startup_delay": "开机后先等待多少秒再开始判定故障，避免启动顺序中尚未加载的集成/应用被误报；0 表示不等待。",
+          "monitor_never_loaded": "开启后，从未成功加载的集成也会被重试并通知；默认关闭以免开机噪音。",
+          "monitor_entries": "关闭后不监测任何集成。",
+          "monitor_addons": "关闭后不监测任何应用（附加组件）。",
+          "exclude_domains": "填写集成域名，例如 hacs,spotify，跳过不想被重载的集成。"
+        }
+      },
+      "select": {
+        "title": "选择监测对象",
+        "description": "勾选需要纳入监测的集成和应用；新装的集成/应用默认自动加入清单，可在这里取消勾选。被取消勾选的对象不会被重试、重启或推送通知。",
+        "data": {
+          "selected_entries": "需要监测的集成",
+          "selected_addons": "需要监测的应用（附加组件）"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "已经添加过集成状态监测，只能添加一个实例。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "集成状态监测设置",
+        "data": {
+          "webhook": "企业微信机器人地址或 Key",
+          "msgtype": "消息类型",
+          "max_retries": "最大重试次数",
+          "retry_interval": "重试间隔（秒）",
+          "scan_interval": "检查间隔（秒）",
+          "startup_delay": "开机延迟（秒）",
+          "notify_recovery": "恢复后推送通知",
+          "monitor_never_loaded": "同时监测从未加载的集成",
+          "monitor_entries": "监测集成",
+          "monitor_addons": "监测应用（附加组件）",
+          "exclude_domains": "不监测的集成域名（逗号分隔）"
+        }
+      },
+      "select": {
+        "title": "选择监测对象",
+        "description": "勾选需要纳入监测的集成和应用；新装的集成/应用默认自动加入清单，可在这里取消勾选。被取消勾选的对象不会被重试、重启或推送通知。",
+        "data": {
+          "selected_entries": "需要监测的集成",
+          "selected_addons": "需要监测的应用（附加组件）"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "failed_count": {
+        "name": "异常集成数量"
+      },
+      "status": {
+        "name": "监测状态"
+      },
+      "last_check": {
+        "name": "最后检查时间"
+      }
+    },
+    "binary_sensor": {
+      "problem": {
+        "name": "存在集成加载失败"
+      }
+    }
+  },
+  "services": {
+    "check_now": {
+      "name": "立即检查",
+      "description": "立刻扫描一次所有集成和应用，并执行到期的重试/重启。"
+    },
+    "reload_failed": {
+      "name": "重载所有失败对象",
+      "description": "无视重试上限，立刻重新加载/重启当前所有异常的集成和应用，并重置重试计数。"
+    },
+    "test_notification": {
+      "name": "测试企业微信推送",
+      "description": "向已配置的企业微信机器人发送一条测试消息，用于验证 Webhook 是否可用。"
+    },
+    "reset": {
+      "name": "重置重试计数",
+      "description": "清除失败记录与重试计数，便于重新开始统计。"
+    }
+  }
+}

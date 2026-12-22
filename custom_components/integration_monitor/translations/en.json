@@ -1,0 +1,111 @@
+{
+  "title": "Integration Monitor",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Integration Monitor",
+        "description": "Monitor integrations and add-ons. Failed items are reloaded/restarted with the configured retry count and interval; when retries are exhausted a WeCom bot notification is sent.",
+        "data": {
+          "webhook": "WeCom bot webhook URL or key",
+          "msgtype": "Message type",
+          "max_retries": "Max retries",
+          "retry_interval": "Retry interval (seconds)",
+          "scan_interval": "Scan interval (seconds)",
+          "startup_delay": "Startup delay (seconds)",
+          "notify_recovery": "Notify when recovered",
+          "monitor_never_loaded": "Also monitor never-loaded integrations",
+          "monitor_entries": "Monitor integrations",
+          "monitor_addons": "Monitor add-ons",
+          "exclude_domains": "Excluded integration domains (comma separated)"
+        },
+        "data_description": {
+          "webhook": "Full URL https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx, or just the key.",
+          "msgtype": "text = plain text, works on both WeChat and WeCom (recommended); markdown = WeCom client only.",
+          "max_retries": "How many retries before notifying; 0 notifies on first failure.",
+          "retry_interval": "Minimum interval between retries, 60 seconds recommended.",
+          "scan_interval": "How often to scan all items, 60 seconds recommended.",
+          "startup_delay": "Wait this many seconds after boot before flagging failures, so items still loading during startup are not false-alarmed; 0 disables the wait.",
+          "monitor_never_loaded": "Never-loaded integrations are also retried and notified; off by default to avoid boot noise.",
+          "monitor_entries": "When off, no integrations are monitored.",
+          "monitor_addons": "When off, no add-ons are monitored.",
+          "exclude_domains": "Domains such as hacs,spotify to skip reloading."
+        }
+      },
+      "select": {
+        "title": "Select monitored items",
+        "description": "Check the integrations and add-ons to monitor. Newly installed items are added by default; uncheck here to exclude them. Excluded items are never retried, restarted or notified.",
+        "data": {
+          "selected_entries": "Integrations to monitor",
+          "selected_addons": "Add-ons to monitor"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Only one instance is allowed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Integration Monitor options",
+        "data": {
+          "webhook": "WeCom bot webhook URL or key",
+          "msgtype": "Message type",
+          "max_retries": "Max retries",
+          "retry_interval": "Retry interval (seconds)",
+          "scan_interval": "Scan interval (seconds)",
+          "startup_delay": "Startup delay (seconds)",
+          "notify_recovery": "Notify when recovered",
+          "monitor_never_loaded": "Also monitor never-loaded integrations",
+          "monitor_entries": "Monitor integrations",
+          "monitor_addons": "Monitor add-ons",
+          "exclude_domains": "Excluded integration domains (comma separated)"
+        }
+      },
+      "select": {
+        "title": "Select monitored items",
+        "description": "Check the integrations and add-ons to monitor. Newly installed items are added by default; uncheck here to exclude them.",
+        "data": {
+          "selected_entries": "Integrations to monitor",
+          "selected_addons": "Add-ons to monitor"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "failed_count": {
+        "name": "Failed integrations"
+      },
+      "status": {
+        "name": "Monitor status"
+      },
+      "last_check": {
+        "name": "Last check"
+      }
+    },
+    "binary_sensor": {
+      "problem": {
+        "name": "Integration failure detected"
+      }
+    }
+  },
+  "services": {
+    "check_now": {
+      "name": "Check now",
+      "description": "Scan all integrations and add-ons immediately and run due retries/restarts."
+    },
+    "reload_failed": {
+      "name": "Reload failed items",
+      "description": "Reload/restart every currently failed integration and add-on and reset retry counters."
+    },
+    "test_notification": {
+      "name": "Test notification",
+      "description": "Send a test message to the configured WeCom bot."
+    },
+    "reset": {
+      "name": "Reset counters",
+      "description": "Clear failure records and retry counters."
+    }
+  }
+}

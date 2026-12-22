@@ -1,0 +1,13 @@
+{
+  "domain": "integration_monitor",
+  "name": "集成状态监测",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://www.home-assistant.io/",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://www.home-assistant.io/",
+  "requirements": [],
+  "dependencies": ["hassio"],
+  "version": "1.3.0"
+}
